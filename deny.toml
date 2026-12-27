@@ -1,0 +1,32 @@
+# cargo deny check : licences, failles connues (RustSec), doublons et sources des dépendances.
+[graph]
+targets = ["x86_64-pc-windows-gnullvm", "x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"]
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+    # zbus 5 n'a pas de version corrigée. Il n'arrive que par accesskit (lecteurs d'écran, Linux seulement) : au pire, un
+    # programme local coupe cette liaison. À retirer quand eframe passera à zbus 6.9 ou plus.
+    { id = "RUSTSEC-2026-0724", reason = "zbus 5 via accesskit_unix : pas de version corrigée, Linux seulement" },
+]
+
+[licenses]
+version = 2
+allow = [
+    "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "MIT", "MIT-0", "BSD-2-Clause", "BSD-3-Clause", "ISC",
+    "Zlib", "Unicode-3.0", "Unicode-DFS-2016", "CC0-1.0", "BSL-1.0", "OFL-1.1", "Ubuntu-font-1.0", "MPL-2.0",
+    "LicenseRef-UFL-1.0", "NCSA", "bzip2-1.0.6",
+]
+confidence-threshold = 0.9
+private = { ignore = true }
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Les crates internes (non publiées) se référencent par chemin, sans numéro de version.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

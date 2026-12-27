@@ -1,0 +1,94 @@
+[workspace]
+resolver = "3"
+members = ["crates/card-vision", "crates/screen-capture", "crates/screen-live"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+# Crates internes
+card-vision = { path = "crates/card-vision" }
+screen-capture = { path = "crates/screen-capture" }
+
+# Calcul et images
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["load-dynamic", "std", "directml"] }
+
+# Interface
+eframe = "0.38"
+raw-window-handle = "0.6"
+
+# Plateforme
+xcap = "0.11"
+# Même version que celle de xcap, pour n'en compiler qu'une.
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# Linux (X11) ; en Rust pur, sans bibliothèque système à installer.
+x11rb = { version = "0.13", features = ["randr", "shape"] }
+
+# Utilitaires
+anyhow = "1"
+jiff = "0.2"
+directories = "6"
+env_logger = "0.11"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sys-locale = "0.3"
+thiserror = "2"
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Traitement d'image : conversions entre entiers et flottants à chaque ligne, toujours sur des valeurs bornées.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# Formules géométriques : x, y, w, h, x0, y0… sont les noms lisibles.
+many_single_char_names = "allow"
+similar_names = "allow"
+module_name_repetitions = "allow"
+# `assert!(v.is_empty())` se lit mieux que `assert_eq!(v, [])` et n'impose pas d'annoter le type.
+assert_is_empty = "allow"
+# Hygiène
+dbg_macro = "warn"
+expect_used = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Les tests de reconnaissance tournent les modèles : optimisés même en mode test.
+[profile.test]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 2

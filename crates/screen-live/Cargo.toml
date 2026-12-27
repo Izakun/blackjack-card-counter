@@ -1,0 +1,32 @@
+[package]
+name = "screen-live"
+description = "Regarde en direct un écran ou une zone de l'écran, et reconnaît les cartes à jouer visibles."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+card-vision.workspace = true
+screen-capture = { workspace = true, features = ["serde"] }
+anyhow.workspace = true
+jiff.workspace = true
+directories.workspace = true
+eframe.workspace = true
+env_logger.workspace = true
+image.workspace = true
+log.workspace = true
+raw-window-handle.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sys-locale.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb.workspace = true
+
+[lints]
+workspace = true

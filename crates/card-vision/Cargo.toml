@@ -1,0 +1,26 @@
+[package]
+name = "card-vision"
+description = "Reconnaissance de cartes à jouer sur une image : repérage des coins, lecture, assemblage en cartes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+default = ["embedded-models"]
+# Intègre les deux modèles ONNX (13 Mo) dans le binaire : rien à livrer à côté de l'exécutable.
+embedded-models = []
+
+[dependencies]
+image.workspace = true
+log.workspace = true
+ort.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
